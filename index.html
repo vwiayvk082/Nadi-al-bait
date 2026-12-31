@@ -91,6 +91,7 @@ const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const sunday=d=>add(new Date(d.getFullYear(),d.getMonth(),d.getDate()),-d.getDay());
 let plan="جدولك",today=new Date(),sel=today,view=new Date(today.getFullYear(),today.getMonth(),1);
 const long=d=>d.toLocaleDateString("ar-SA-u-ca-gregory",{weekday:"long",day:"numeric",month:"long"});
+ plan=(S.days[key(today)]||{}).plan||plan;
 function calendar(){
  month.textContent=view.toLocaleDateString("ar-SA-u-ca-gregory",{month:"long",year:"numeric"});
  const y=view.getFullYear(),m=view.getMonth(),len=new Date(y,m+1,0).getDate();
